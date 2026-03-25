@@ -1,0 +1,25 @@
+Checks: >
+    -*,
+    cppcoreguidelines-pro-type-member-init,
+    google-explicit-constructor,
+    cppcoreguidelines-special-member-functions,
+    cppcoreguidelines-slicing,
+    hicpp-noexcept-move,
+    hicpp-use-noexcept,
+    google-default-arguments,
+    cppcoreguidelines-explicit-virtual-functions,
+    readability-uppercase-literal-suffix,
+    cppcoreguidelines-avoid-goto,
+    modernize-use-enum-class,
+    hicpp-exception-baseclass,
+    misc-throw-by-value-catch-by-reference,
+    clang-diagnostic-exceptions,
+    cert-err58-cpp,
+    modernize-use-using,
+    misc-definitions-in-headers,
+    fuchsia-statically-constructed-objects
+
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: none
