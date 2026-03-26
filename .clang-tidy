@@ -10,14 +10,31 @@ Checks: >
     cppcoreguidelines-explicit-virtual-functions,
     readability-uppercase-literal-suffix,
     cppcoreguidelines-avoid-goto,
-    modernize-use-enum-class,
+    cppcoreguidelines-use-enum-class,
+    cppcoreguidelines-avoid-non-const-global-variables,
     hicpp-exception-baseclass,
     misc-throw-by-value-catch-by-reference,
     clang-diagnostic-exceptions,
+    clang-diagnostic-shadow,
     cert-err58-cpp,
     modernize-use-using,
     misc-definitions-in-headers,
-    fuchsia-statically-constructed-objects
+    bugprone-undefined-memory-manipulation,
+    cppcoreguidelines-pro-type-cstyle-cast,
+    cppcoreguidelines-pro-type-reinterpret-cast,
+    cppcoreguidelines-pro-type-const-cast,
+    performance-move-const-arg,
+    bugprone-implicit-widening-of-multiplication-result,
+    readability-simplify-boolean-expr,
+    misc-static-assert,
+    modernize-use-nullptr,
+    bugprone-switch-missing-default-case,
+    bugprone-assert-side-effect,
+    google-readability-todo,
+    bugprone-reserved-identifier,
+    cppcoreguidelines-init-variables,
+    bugprone-branch-clone,
+    readability-isolate-declaration
 
 
 WarningsAsErrors: ''

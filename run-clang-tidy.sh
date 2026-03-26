@@ -18,23 +18,34 @@ fi
 
 shopt -s nullglob
 CPP_FILES=(./*.cpp)
+C_FILES=(./*.c)
 shopt -u nullglob
 
-if [[ ${#CPP_FILES[@]} -eq 0 ]]; then
-  echo "[ERROR] 当前目录下未找到 .cpp 文件" >&2
+ALL_FILES=("${CPP_FILES[@]}" "${C_FILES[@]}")
+
+if [[ ${#ALL_FILES[@]} -eq 0 ]]; then
+  echo "[ERROR] 当前目录下未找到 .cpp 或 .c 文件" >&2
   exit 1
 fi
 
-echo "[INFO] Running clang-tidy on ${#CPP_FILES[@]} file(s) ..."
+echo "[INFO] Running clang-tidy on ${#ALL_FILES[@]} file(s) ..."
 if clang-tidy --help 2>/dev/null | grep -q -- '--config-file'; then
-  for cpp_file in "${CPP_FILES[@]}"; do
-    echo "[INFO] Checking ${cpp_file#./}"
-    clang-tidy "$cpp_file" --config-file="$CONFIG_FILE" -- -std=c++17
+  for src_file in "${ALL_FILES[@]}"; do
+    echo "[INFO] Checking ${src_file#./}"
+    if [[ "$src_file" == *.c ]]; then
+      clang-tidy "$src_file" --config-file="$CONFIG_FILE" -- -std=c11
+    else
+      clang-tidy "$src_file" --config-file="$CONFIG_FILE" -- -std=c++17
+    fi
   done
 else
   echo "[INFO] 当前 clang-tidy 不支持 --config-file，改用默认配置发现机制(.clang-tidy)。"
-  for cpp_file in "${CPP_FILES[@]}"; do
-    echo "[INFO] Checking ${cpp_file#./}"
-    clang-tidy "$cpp_file" -- -std=c++17
+  for src_file in "${ALL_FILES[@]}"; do
+    echo "[INFO] Checking ${src_file#./}"
+    if [[ "$src_file" == *.c ]]; then
+      clang-tidy "$src_file" -- -std=c11
+    else
+      clang-tidy "$src_file" -- -std=c++17
+    fi
   done
 fi

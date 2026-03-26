@@ -1,0 +1,9 @@
+# 缩进宽度
+IndentWidth: 4
+# 禁止使用制表符，仅用空格
+UseTab: Never
+# 访问修饰符（如 public:）的缩进偏移量（可选，保持与内容对齐）
+AccessModifierOffset: -4
+BreakBeforeBraces: Attach
+
+ColumnLimit: 120
